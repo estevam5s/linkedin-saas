@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { --letra-site: 'DM Sans Variable'; --letra-titulo: 'DM Sans Variable'; --tinta: 7 32 37; --papel: 246 247 246; --realce: 240 127 95; --fundo: 246 248 247; --texto: 14 36 41; --cartao: 255 255 255; --suave: 237 242 241; --apagado: 88 108 112; --linha: 221 229 228; --marca: 15 92 100; --sobre: 255 255 255; --segunda: 226 104 72; --terceira: 125 165 142; --pessoa: 240 127 95; --bom: 16 118 82; --ruim: 180 44 40; }
+.dark { --fundo: 6 19 22; --texto: 230 240 240; --cartao: 12 29 33; --suave: 23 44 49; --apagado: 146 168 171; --linha: 32 55 60; --marca: 255 146 112; --sobre: 50 16 6; --segunda: 116 196 200; --terceira: 169 198 180; --pessoa: 255 146 112; --bom: 106 212 164; --ruim: 255 140 124; }
+
+@layer base {
+  body { @apply bg-fundo font-sans text-texto antialiased; }
+  h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
+  :focus-visible { outline: 2px solid rgb(var(--marca)); outline-offset: 2px; }
+  :root { color-scheme: light; } .dark { color-scheme: dark; }
+}
+@layer components {
+  .painel { letter-spacing: -0.01em; }
+  .painel-fundo { background-color: rgb(var(--fundo)); background-image: radial-gradient(circle, rgb(var(--texto) / 0.06) 0 1px, transparent 1.4px); background-size: 20px 13px; }
+  .numero { @apply font-mono; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+  .cartao { @apply rounded-[20px] border border-linha bg-cartao p-5; }
+  .bt { @apply inline-flex min-h-[40px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-transparent px-4 text-sm font-medium transition-colors disabled:opacity-50; }
+  .bt-1 { @apply bg-marca text-sobre hover:opacity-90; }
+  .bt-2 { @apply border-linha bg-cartao hover:bg-suave; }
+  .bt-3 { @apply min-h-[34px] rounded-lg px-2.5 text-apagado hover:bg-suave hover:text-texto; }
+  .campo { @apply min-h-[42px] w-full rounded-xl border border-linha bg-cartao px-3 text-sm text-texto outline-none placeholder:text-apagado/70 focus:border-marca focus:ring-2 focus:ring-marca/20; }
+  .caixa { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8; }
+  .site { @apply bg-white font-site text-[16px] leading-[1.7] text-[#4A595C]; color-scheme: light; }
+  .site h1, .site h2, .site h3 { @apply font-titulo font-bold text-tinta; letter-spacing: -0.02em; }
+  .site .escuro h1, .site .escuro h2, .site .escuro h3 { @apply text-white; }
+  .site p { text-wrap: pretty; }
+  .t2 { @apply text-[30px] leading-[1.3] sm:text-[42px] sm:leading-[56px]; }
+  .abre { @apply mb-3 text-[15px]; }
+  .bts { @apply inline-flex min-h-[56px] items-center justify-center gap-2.5 rounded-full px-8 text-[15px] font-bold transition-colors; }
+  .bts svg { @apply h-[18px] w-[18px] transition-transform duration-300; } .bts:hover svg { transform: translateX(4px); }
+  .bts-1 { @apply bg-tinta text-white hover:bg-[#12454D]; }
+  .bts-2 { @apply bg-white text-tinta hover:bg-realce; }
+  .bts-3 { @apply border-2 border-current hover:bg-white hover:text-tinta; }
+  .longo h2 { @apply mt-10 text-[22px]; } .longo p { @apply mt-3; }
+}
+@media print { aside, header, .print\:hidden { display: none !important; } .painel-fundo { background: none !important; padding: 0 !important; } .cartao { break-inside: avoid; } }

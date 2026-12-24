@@ -1,0 +1,4 @@
+/** Medidor da nota do perfil. Os traços são os 100 pontos. */
+export function Nota({ nota, className = 'h-[150px] w-[150px]' }: { nota: number; className?: string }) {
+  const n = 50, r = 44; return <svg viewBox="0 0 100 100" className={className} role="img" aria-label={`Nota ${nota} de 100`}>{Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 - Math.PI / 2, on = i < Math.round((nota / 100) * n); return <line key={i} x1={50 + Math.cos(a) * (r - 7)} y1={50 + Math.sin(a) * (r - 7)} x2={50 + Math.cos(a) * r} y2={50 + Math.sin(a) * r} strokeWidth={2.4} strokeLinecap="round" stroke={on ? 'rgb(var(--pessoa))' : 'currentColor'} opacity={on ? 1 : 0.18} />; })}<text x="50" y="55" textAnchor="middle" className="numero" fontSize="27" fontWeight="500" fill="currentColor">{nota}</text><text x="50" y="67" textAnchor="middle" fontSize="7.5" fill="currentColor" opacity=".65">de 100</text></svg>;
+}
