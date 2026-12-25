@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { ArrowRight, Briefcase, CalendarDays, Check, FileUp, Gauge, GraduationCap, HeartHandshake, Laptop, LineChart, MessageSquareText, PenLine, RefreshCw, Store, Users } from 'lucide-react';
 import Link from 'next/link';
 import { Abertura } from '@/componentes/abertura';
@@ -8,6 +9,7 @@ import { Contato } from '@/componentes/contato';
 import { Surge } from '@/componentes/site';
 import { GRUPOS } from '@/lib/analise';
 import { GUIAS, LIMITES_LI, PERGUNTAS } from '@/lib/conteudo';
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 const TRES = [[Gauge, 'O que está faltando', 'Uma nota de 0 a 100 com 19 itens. Cada um diz quanto vale e como resolver.'], [Briefcase, 'O que a vaga pede', 'Os termos do anúncio lado a lado com o que o seu perfil já mostra.'], [HeartHandshake, 'Quem pode ajudar', 'Seus contatos, a última conversa e o dia de voltar a falar.']] as const;
 const PARTES = [[PenLine, 'Título e Sobre', 'Contador, corte da busca e nota antes e depois. Cada versão fica guardada.', 'textos'], [Briefcase, 'Quadro de vagas', 'Do anúncio salvo à proposta, com próximo passo e data em cada cartão.', 'vaga'], [Users, 'Contatos', 'As suas conexões importadas do arquivo oficial, com histórico de conversa.', 'contatos'], [CalendarDays, 'Posts', 'Calendário para ideias e rascunhos, e o resultado de cada publicação.', 'posts'], [LineChart, 'Números', 'Visualizações, buscas e SSI anotados por semana e vistos em gráfico.', 'numeros']] as const;
 const QUEM = [[Laptop, 'Quem quer trocar de emprego'], [RefreshCw, 'Quem está mudando de área'], [GraduationCap, 'Quem procura o primeiro estágio'], [Store, 'Quem vende o próprio serviço'], [Users, 'Quem recruta e quer ser achado'], [MessageSquareText, 'Quem publica e quer medir']] as const;

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Marca } from '@/componentes/marca';
+import { LEGAL_LINKS } from '@/lib/legal-links';
 import { AVISO, EMAIL } from '@/lib/produto';
 const LINKS: [string, string][] = [['/recursos', 'Recursos'], ['/comparar', 'Comparar vaga'], ['/aprender', 'Guias'], ['/seguranca', 'Segurança'], ['/contato', 'Contato']];
 /** Barra fina no topo que mostra quanto da página já passou. */
@@ -19,9 +20,9 @@ export function Cabecalho() {
       {menu && <nav aria-label="Menu" className="absolute inset-x-0 top-[78px] h-[calc(100dvh-78px)] overflow-y-auto bg-white lg:hidden"><div className="caixa pt-4">{LINKS.map(([h, n]) => <Link key={h} href={h} className="flex items-center justify-between border-b border-tinta/10 py-5 text-[22px] font-bold text-tinta">{n}<ArrowRight className="h-5 w-5" /></Link>)}<a href={`mailto:${EMAIL}`} className="mt-8 inline-block">{EMAIL}</a></div></nav>}</header></>;
 }
 export function Rodape() {
-  const col = (t: string, l: [string, string][]) => <div><p className="font-bold text-white">{t}</p><ul className="mt-3">{l.map(([h, n]) => <li key={h}><Link href={h} className="inline-block py-1.5 text-[15px] hover:text-white">{n}</Link></li>)}</ul></div>;
+  const col = (t: string, l: [string, string][], c = '') => <div><p className="font-bold text-white">{t}</p><ul className={`mt-3 ${c}`}>{l.map(([h, n]) => <li key={h}><Link href={h} className="inline-block py-1.5 text-[15px] hover:text-white">{n}</Link></li>)}</ul></div>;
   return <footer className="escuro bg-tinta text-white/65"><div className="caixa pt-16 sm:pt-20"><div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/15 pb-10"><Marca escuro /><a href={`mailto:${EMAIL}`} className="font-bold text-white hover:text-realce">{EMAIL}</a></div>
-    <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr]"><p className="max-w-[420px] text-[20px] leading-[1.5] text-white">Arrume o perfil com calma, antes da próxima vaga aparecer.</p>{col('Sistema', [...LINKS.slice(0, 3), ['/login', 'Entrar']])}{col('Regras', [['/termos', 'Termos de uso'], ['/privacidade', 'Privacidade'], ['/seguranca', 'Segurança'], ['/contato', 'Contato']])}</div>
+    <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_.8fr_1.6fr]"><p className="max-w-[420px] text-[20px] leading-[1.5] text-white">Arrume o perfil com calma, antes da próxima vaga aparecer.</p>{col('Sistema', [...LINKS.slice(0, 3), ['/seguranca', 'Segurança'], ['/contato', 'Contato'], ['/login', 'Entrar']])}{col('Documentos', LEGAL_LINKS, 'gap-x-8 lg:columns-2')}</div>
     <p className="border-t border-white/15 py-7 text-[14px]">{AVISO}</p></div></footer>;
 }
 export function Surge({ children, className = '', atraso = 0 }: { children: ReactNode; className?: string; atraso?: number }) {
