@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { CADEIRA, PESSOA } from '@/componentes/marca';
 import { Cabecalho, Rodape } from '@/componentes/site';
-export function Site({ children }: { children: ReactNode }) { return <div className="site min-h-dvh overflow-x-clip"><Cabecalho /><main>{children}</main><Rodape /></div>; }
+export function Site({ children }: { children: ReactNode }) { return <div className="site min-h-dvh overflow-x-clip"><Cabecalho /><main id="conteudo" tabIndex={-1}>{children}</main><Rodape /></div>; }
 /** Nomes inteiros: o Tailwind só guarda a classe que ele lê escrita. */
 const JEITO = { 1: 'bts bts-1', 2: 'bts bts-2', 3: 'bts bts-3 text-white' };
 export function Botao({ href, children, tipo = 1 }: { href: string; children: ReactNode; tipo?: 1 | 2 | 3 }) { return <Link href={href} className={JEITO[tipo]}>{children}{tipo < 3 && <ArrowRight />}</Link>; }

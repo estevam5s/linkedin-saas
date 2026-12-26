@@ -59,7 +59,7 @@ export function Casca({ children, topo }: { children: ReactNode; topo?: ReactNod
             <button type="button" onClick={() => setTheme(escuro ? 'light' : 'dark')} aria-label={escuro ? 'Usar tema claro' : 'Usar tema escuro'} className="grid h-10 w-10 place-items-center rounded-xl text-apagado hover:bg-suave">{escuro ? <Sun className={ic} /> : <Moon className={ic} />}</button>
             <Link href="/dashboard/conta" aria-label="Minha conta" title={nome} className="grid h-9 w-9 place-items-center rounded-xl bg-tinta text-[13px] font-medium uppercase text-white dark:bg-marca dark:text-sobre">{iniciais}</Link></div>
         </header>
-        <main className="painel-fundo min-w-0 flex-1 p-4 pb-20 sm:p-6"><div className="mx-auto w-full max-w-[1240px]">{children}</div></main>
+        <main id="conteudo" tabIndex={-1} className="painel-fundo min-w-0 flex-1 p-4 pb-20 sm:p-6"><div className="mx-auto w-full max-w-[1240px]">{children}</div></main>
       </div>
     </div>
   );

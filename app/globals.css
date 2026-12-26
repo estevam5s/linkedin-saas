@@ -35,3 +35,8 @@
   .longo h2 { @apply mt-10 text-[22px]; } .longo p { @apply mt-3; }
 }
 @media print { aside, header, .print\:hidden { display: none !important; } .painel-fundo { background: none !important; padding: 0 !important; } .cartao { break-inside: avoid; } }
+
+/* atalho de teclado: aparece com a primeira tecla Tab */
+.pular { position: fixed; left: 12px; top: -80px; z-index: 9999; padding: 12px 18px; border-radius: 10px; background: #fff; color: #111; font: 600 15px system-ui, sans-serif; box-shadow: 0 6px 24px rgb(0 0 0 / .3); }
+.pular:focus { top: 12px; }
+#conteudo:focus { outline: none; }

@@ -20,7 +20,7 @@ export default function Login() {
     if (error) setErro(error.status === 400 ? 'E-mail ou senha incorretos.' : error.status === 429 ? 'Muitas tentativas. Espere alguns minutos.' : 'O servidor não respondeu. Tente de novo.');
   }
   return (
-    <main className="site grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <main id="conteudo" tabIndex={-1} className="site grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div className="flex flex-col px-5 py-6 sm:px-10">
         <div className="flex items-center justify-between"><Link href="/" aria-label="Início"><Marca claro /></Link><Link href="/" className="inline-flex min-h-[40px] items-center gap-2 text-[15px] font-bold text-tinta"><ArrowLeft className="h-4 w-4" />Voltar ao site</Link></div>
         <div className="mx-auto flex w-full max-w-[380px] flex-1 flex-col justify-center py-12">
