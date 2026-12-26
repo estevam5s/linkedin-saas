@@ -2,7 +2,7 @@
 
 O perfil pronto antes da vaga abrir. O LinkedinPro lê o seu perfil do LinkedIn em PDF, mostra o que falta com uma nota aberta de 0 a 100, compara o perfil com cada anúncio e organiza contatos, mensagens e posts.
 
-- Site e painel: https://linkedin.sysresearch.com.br (também em https://linkedin-saas-dusky.vercel.app)
+- Site e painel: https://perfil.sysresearch.com.br (também em https://linkedin-saas-dusky.vercel.app)
 - Contas por convite. Não há cadastro aberto.
 - Projeto independente, sem vínculo com o LinkedIn. LinkedIn é marca da LinkedIn Corporation.
 

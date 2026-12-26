@@ -1,5 +1,5 @@
 import { BarChart3, Briefcase, CalendarDays, FileUp, Gauge, LayoutDashboard, LineChart, MessageSquareText, PenLine, Settings, ShieldCheck, UserRound, Users, type LucideIcon } from 'lucide-react';
-export const PRODUTO = 'LinkedinPro', INICIO = '/dashboard', SITE = 'https://linkedin.sysresearch.com.br', EMAIL = 'contato@estevamsouza.com.br';
+export const PRODUTO = 'LinkedinPro', INICIO = '/dashboard', SITE = 'https://perfil.sysresearch.com.br', EMAIL = 'contato@estevamsouza.com.br';
 export const TITULO = 'LinkedinPro: arrume o perfil antes da próxima vaga';
 export const DESCRICAO = 'Veja o que falta no seu perfil do LinkedIn, compare o texto com cada vaga, escreva com ajuda da IA e acompanhe contatos, posts e candidaturas.';
 export const FRASE_LOGIN = 'O perfil pronto antes de a vaga abrir.';
