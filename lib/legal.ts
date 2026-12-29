@@ -2,8 +2,8 @@ export type Secao = { h: string; p?: string[]; l?: string[] };
 export type DocLegal = { slug: string; titulo: string; resumo: string; secoes: Secao[] };
 
 /** Mudou o texto? Atualize as duas datas. */
-export const LEGAL_DATA = '26 de dezembro de 2026';
-export const LEGAL_ISO = '2026-12-26';
+export const LEGAL_DATA = '29 de dezembro de 2026';
+export const LEGAL_ISO = '2026-12-29';
 /** Endereço medido pelo Portal de Sistemas para o quadro do SLA. */
 export const LEGAL_URL = 'https://perfil.sysresearch.com.br';
 
@@ -84,6 +84,7 @@ export const LEGAL: DocLegal[] = [
         ],
         l: [
           "Contato: nome, e-mail, mensagem e IP de quem envia o formulário, este último para barrar envios repetidos.",
+          "Conversa do chat: o que você escrever, os arquivos que mandar e o e-mail, se você deixar, para responder e retomar o assunto.",
           "Registro técnico do servidor: IP, horário e endereço pedido, para segurança e para resolver defeitos."
         ]
       },
@@ -109,7 +110,7 @@ export const LEGAL: DocLegal[] = [
         ],
         l: [
           "Vercel, Estados Unidos: hospeda as páginas e as rotas do sistema e registra os pedidos recebidos.",
-          "Contabo, empresa da Alemanha: servidor contratado pelo responsável, onde ficam o banco de dados e os logins.",
+          "Contabo, empresa da Alemanha: servidor contratado pelo responsável, onde ficam o banco de dados, os logins e o atendimento pelo chat (Chatwoot).",
           "NVIDIA, Estados Unidos: modelos de inteligência artificial, só quando você usa um recurso de IA."
         ]
       },
@@ -171,6 +172,7 @@ export const LEGAL: DocLegal[] = [
           "São dados necessários ou de preferência sua. Nenhum serve para publicidade."
         ],
         l: [
+          "Código da conversa do chat, só se você abrir o chat.",
           "Sessão do login, guardada no navegador até você sair.",
           "Tema e jeito de ver o menu."
         ]
@@ -216,7 +218,7 @@ export const LEGAL: DocLegal[] = [
         h: "4. Fornecedores que tratam dados",
         l: [
           "Vercel, Estados Unidos: hospeda as páginas e as rotas do sistema e registra os pedidos recebidos.",
-          "Contabo, empresa da Alemanha: servidor contratado pelo responsável, onde ficam o banco de dados e os logins.",
+          "Contabo, empresa da Alemanha: servidor contratado pelo responsável, onde ficam o banco de dados, os logins e o atendimento pelo chat (Chatwoot).",
           "NVIDIA, Estados Unidos: modelos de inteligência artificial, só quando você usa um recurso de IA."
         ]
       },
@@ -308,7 +310,7 @@ export const LEGAL: DocLegal[] = [
         ],
         l: [
           "Vercel, Estados Unidos: hospeda as páginas e as rotas do sistema e registra os pedidos recebidos.",
-          "Contabo, empresa da Alemanha: servidor contratado pelo responsável, onde ficam o banco de dados e os logins.",
+          "Contabo, empresa da Alemanha: servidor contratado pelo responsável, onde ficam o banco de dados, os logins e o atendimento pelo chat (Chatwoot).",
           "NVIDIA, Estados Unidos: modelos de inteligência artificial, só quando você usa um recurso de IA."
         ]
       },
@@ -335,7 +337,7 @@ export const LEGAL: DocLegal[] = [
         h: "1. Prazos",
         l: [
           "Perfil, vagas, contatos e textos: enquanto a conta existir. Em Minha conta você apaga tudo.",
-          "Mensagens de contato: até serem apagadas pelo responsável ou a pedido."
+          "Mensagens do chat e do contato: até serem apagadas pelo responsável ou a pedido."
         ]
       },
       {
