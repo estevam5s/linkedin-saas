@@ -55,7 +55,7 @@ end $$;
 create or replace function public.lk_apagar_tudo() returns void language plpgsql set search_path = '' as $$
 declare t text; begin
   if auth.uid() is null then raise exception 'sem sessão' using errcode = '42501'; end if;
-  foreach t in array array['lk_conversas','lk_contatos','lk_vagas','lk_experiencias','lk_versoes','lk_posts','lk_medicoes','lk_modelos','lk_perfis'] loop execute format('delete from public.%I where user_id = $1', t) using auth.uid(); end loop;
+  foreach t in array array['lk_curriculos','lk_conversas','lk_contatos','lk_vagas','lk_experiencias','lk_versoes','lk_posts','lk_medicoes','lk_modelos','lk_perfis'] loop execute format('delete from public.%I where user_id = $1', t) using auth.uid(); end loop;
 end $$;
 
 -- Limite de pedidos à IA: 40 por conta e 600 no total, por dia. Devolve quantos ainda restam, ou -1 se acabou.

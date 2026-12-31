@@ -3,7 +3,7 @@ import { Check, Copy, Loader2, PenLine } from 'lucide-react';
 import { useState } from 'react';
 import type { Experiencia, Perfil } from '@/lib/analise';
 import { sb } from '@/lib/sb';
-export type Tipo = 'titulo' | 'sobre' | 'experiencia' | 'post' | 'mensagem' | 'vaga';
+export type Tipo = 'titulo' | 'sobre' | 'experiencia' | 'post' | 'mensagem' | 'vaga' | 'cv_resumo' | 'cv_itens' | 'cv_carta' | 'cv_perguntas' | 'cv_resposta' | 'cv_ingles';
 export async function pedirIa(tipo: Tipo, dados: Record<string, any>): Promise<{ texto: string; resta: number }> {
   const { data } = await sb.auth.getSession(); const r = await fetch('/api/ia', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${data.session?.access_token}` }, body: JSON.stringify({ tipo, dados }) }).catch(() => null);
   const j = await r?.json().catch(() => null); if (!r?.ok) throw new Error(j?.erro || 'Sem conexão. Tente de novo.'); return j;

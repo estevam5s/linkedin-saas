@@ -2,8 +2,8 @@ export type Secao = { h: string; p?: string[]; l?: string[] };
 export type DocLegal = { slug: string; titulo: string; resumo: string; secoes: Secao[] };
 
 /** Mudou o texto? Atualize as duas datas. */
-export const LEGAL_DATA = '29 de dezembro de 2026';
-export const LEGAL_ISO = '2026-12-29';
+export const LEGAL_DATA = '31 de dezembro de 2026';
+export const LEGAL_ISO = '2026-12-31';
 /** Endereço medido pelo Portal de Sistemas para o quadro do SLA. */
 export const LEGAL_URL = 'https://perfil.sysresearch.com.br';
 
@@ -92,14 +92,14 @@ export const LEGAL: DocLegal[] = [
         h: "3. Dados de quem entra no sistema",
         l: [
           "Conta: nome, e-mail e senha (só o resumo, no serviço de login).",
-          "Perfil: cargos, textos, vagas, posts e números que você escreve ou importa.",
+          "Perfil e currículos: cargos, textos, contatos do currículo, vagas, posts e números que você escreve ou importa.",
           "Contatos: o que você decidir anotar sobre cada pessoa."
         ]
       },
       {
         h: "4. Inteligência artificial",
         p: [
-          "Quando você pede um rascunho, os textos do perfil ligados ao pedido vão para o serviço de modelos da NVIDIA. Se for uma mensagem, vão também o primeiro nome, o cargo e a empresa de quem vai receber.",
+          "Quando você pede um rascunho, os textos do perfil ou do currículo ligados ao pedido vão para o serviço de modelos da NVIDIA. Telefone, e-mail e endereço do currículo não vão. A carta de apresentação leva o seu nome. Se for uma mensagem, vão também o primeiro nome, o cargo e a empresa de quem vai receber.",
           "Sem o seu clique, nada é enviado."
         ]
       },
@@ -336,7 +336,7 @@ export const LEGAL: DocLegal[] = [
       {
         h: "1. Prazos",
         l: [
-          "Perfil, vagas, contatos e textos: enquanto a conta existir. Em Minha conta você apaga tudo.",
+          "Perfil, currículos, vagas, contatos e textos: enquanto a conta existir. Em Minha conta você apaga tudo.",
           "Mensagens do chat e do contato: até serem apagadas pelo responsável ou a pedido."
         ]
       },

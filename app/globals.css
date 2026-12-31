@@ -1,3 +1,4 @@
+@import '../componentes/vitrine/vitrine.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -13,13 +14,15 @@
 @layer components {
   .painel { letter-spacing: -0.01em; }
   .painel-fundo { background-color: rgb(var(--fundo)); background-image: radial-gradient(circle, rgb(var(--texto) / 0.06) 0 1px, transparent 1.4px); background-size: 20px 13px; }
-  .numero { @apply font-mono; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
-  .cartao { @apply rounded-[20px] border border-linha bg-cartao p-5; }
-  .bt { @apply inline-flex min-h-[40px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-transparent px-4 text-sm font-medium transition-colors disabled:opacity-50; }
-  .bt-1 { @apply bg-marca text-sobre hover:opacity-90; }
+  .numero { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .cartao { @apply rounded-2xl border border-linha bg-cartao p-4; box-shadow: var(--vt-sombra); }
+  .bt { @apply inline-flex min-h-[34px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent px-3.5 text-[13px] font-medium transition-colors disabled:opacity-50; }
+  .bt-1 { color: #fff; border-color: #000; background: linear-gradient(180deg, #3a3a3a, #161616 55%, #0c0c0c); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22); }
+  .bt-1:hover { filter: brightness(1.2); }
+  .dark .bt-1 { color: #111; border-color: #fff; background: linear-gradient(180deg, #fff, #dcdcdc); }
   .bt-2 { @apply border-linha bg-cartao hover:bg-suave; }
   .bt-3 { @apply min-h-[34px] rounded-lg px-2.5 text-apagado hover:bg-suave hover:text-texto; }
-  .campo { @apply min-h-[42px] w-full rounded-xl border border-linha bg-cartao px-3 text-sm text-texto outline-none placeholder:text-apagado/70 focus:border-marca focus:ring-2 focus:ring-marca/20; }
+  .campo { @apply min-h-[38px] w-full rounded-[10px] border border-linha bg-cartao px-3 text-sm text-texto outline-none placeholder:text-apagado/70 focus:border-marca focus:ring-2 focus:ring-marca/20; }
   .caixa { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8; }
   .site { @apply bg-white font-site text-[16px] leading-[1.7] text-[#4A595C]; color-scheme: light; }
   .site h1, .site h2, .site h3 { @apply font-titulo font-bold text-tinta; letter-spacing: -0.02em; }
@@ -40,3 +43,9 @@
 .pular { position: fixed; left: 12px; top: -80px; z-index: 9999; padding: 12px 18px; border-radius: 10px; background: #fff; color: #111; font: 600 15px system-ui, sans-serif; box-shadow: 0 6px 24px rgb(0 0 0 / .3); }
 .pular:focus { top: 12px; }
 #conteudo:focus { outline: none; }
+
+/* painel no desenho do Shopify (moldura e visão geral em componentes/vitrine) */
+.vt.vt-perfil { --vt-luz: #f07f5f; --fundo: 246 246 247; --texto: 28 28 28; --cartao: 255 255 255; --suave: 240 240 240; --apagado: 97 97 97; --linha: 230 230 230; --marca: 11 127 179; --sobre: 255 255 255; --tinta: 28 28 28; }
+.vt.vt-perfil[data-tema='escuro'] { --fundo: 20 20 20; --texto: 240 240 240; --cartao: 28 28 28; --suave: 46 46 46; --apagado: 166 166 166; --linha: 48 48 48; --marca: 77 184 234; --sobre: 10 20 28; --tinta: 40 40 40; }
+.vt.vt-perfil .vt-dentro h1 { font-size: 20px; font-weight: 660; letter-spacing: -0.02em; }
+.vt.vt-perfil .vt-dentro .rounded-\[24px\], .vt.vt-perfil .vt-dentro .rounded-\[20px\] { border-radius: 16px; }
